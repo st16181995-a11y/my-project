@@ -1,0 +1,438 @@
+<title>簿記3級 最短合格ノート</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<style>
+/* Layout concept: a ledger notebook. Paper ground, navy ink, a vermilion seal as the single accent.
+   借方 (teal) sits left, 貸方 (amber) sits right, everywhere. */
+:root {
+  --bg: #F1F4EF;
+  --surface: #FFFFFF;
+  --surface-2: #E8EDE6;
+  --ink: #16233B;
+  --muted: #566274;
+  --line: #D3DAD0;
+  --accent: #B8352A;
+  --accent-ink: #FFFFFF;
+  --debit: #0E6A6A;
+  --debit-bg: #E1F0EE;
+  --credit: #965609;
+  --credit-bg: #F7EBD6;
+  --good: #2C7A4B;
+  --good-bg: #DFF0E5;
+  --bad: #B3261E;
+  --bad-bg: #F8E1DE;
+  --font-display: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif;
+  --font-body: "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic", "Noto Sans JP", system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, "Noto Sans Mono CJK JP", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111720; --surface: #1A222D; --surface-2: #232D3A; --ink: #E6ECF3; --muted: #9AA6B8; --line: #2C3645;
+    --accent: #E4695C; --accent-ink: #1A0B09;
+    --debit: #62C4C2; --debit-bg: #17302F; --credit: #E5A850; --credit-bg: #34290F;
+    --good: #62C48C; --good-bg: #16301F; --bad: #F18C84; --bad-bg: #3A1A17;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111720; --surface: #1A222D; --surface-2: #232D3A; --ink: #E6ECF3; --muted: #9AA6B8; --line: #2C3645;
+  --accent: #E4695C; --accent-ink: #1A0B09;
+  --debit: #62C4C2; --debit-bg: #17302F; --credit: #E5A850; --credit-bg: #34290F;
+  --good: #62C48C; --good-bg: #16301F; --bad: #F18C84; --bad-bg: #3A1A17;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); font-size: 16px; line-height: 1.75;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0 88px;
+  -webkit-text-size-adjust: 100%;
+}
+button { font: inherit; color: inherit; cursor: pointer; }
+a { color: var(--debit); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.wrap { max-width: 720px; margin: 0 auto; min-width: 0; }
+
+/* header */
+.top { padding: 22px 0 8px; display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
+.brand { font-family: var(--font-display); font-weight: 800; font-size: 1.5rem; line-height: 1.25; margin: 0; text-wrap: balance; }
+.brand small { display: block; font-family: var(--font-body); font-weight: 500; font-size: .8rem; color: var(--muted); letter-spacing: .08em; }
+.seal {
+  flex: none; width: 52px; height: 52px; border-radius: 8px; background: var(--accent); color: var(--accent-ink);
+  font-family: var(--font-display); font-weight: 800; font-size: 1.05rem; line-height: 1.05;
+  display: grid; place-items: center; text-align: center; transform: rotate(-5deg); letter-spacing: .02em;
+}
+
+h2.sec { font-family: var(--font-display); font-size: 1.15rem; margin: 26px 0 10px; letter-spacing: .04em; }
+.muted { color: var(--muted); }
+.small { font-size: .85rem; }
+
+/* cards & lists */
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px; }
+.list { display: flex; flex-direction: column; gap: 10px; padding: 0; margin: 0; list-style: none; }
+.row {
+  display: grid; grid-template-columns: 44px 1fr auto; gap: 12px; align-items: center; width: 100%; text-align: left;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; min-height: 64px;
+}
+.row:active { background: var(--surface-2); }
+.row .no { font-family: var(--font-display); font-weight: 800; font-size: .95rem; color: var(--muted); text-align: center; line-height: 1.2; }
+.row .tt { font-weight: 700; line-height: 1.35; }
+.row .ss { font-size: .83rem; color: var(--muted); line-height: 1.4; }
+.chk { width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--line); display: grid; place-items: center; color: transparent; }
+.chk.on { background: var(--good); border-color: var(--good); color: #fff; }
+.next { border-left: 5px solid var(--accent); }
+
+.btn {
+  border: 1px solid var(--ink); background: var(--surface); border-radius: 8px; padding: 10px 16px; min-height: 44px; font-weight: 700;
+}
+.btn.primary { background: var(--ink); color: var(--bg); }
+.btn.accent { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.btn.ghost { border-color: var(--line); font-weight: 500; }
+.btn[disabled] { opacity: .45; cursor: default; }
+.btns { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 6px 14px; min-height: 40px; font-weight: 500; }
+.chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+
+/* lesson (markdown) */
+.md { overflow-wrap: anywhere; }
+.md h1 { font-family: var(--font-display); font-size: 1.5rem; line-height: 1.35; margin: 8px 0 14px; text-wrap: balance; }
+.md h2 { font-family: var(--font-display); font-size: 1.2rem; margin: 32px 0 10px; padding-bottom: 6px; border-bottom: 2px solid var(--ink); }
+.md h3 { font-size: 1.02rem; margin: 22px 0 6px; padding-left: 10px; border-left: 4px solid var(--accent); }
+.md h4 { font-size: .98rem; margin: 18px 0 4px; }
+.md p, .md ul, .md ol { margin: 8px 0; }
+.md li { margin: 4px 0; }
+.md hr { border: 0; border-top: 1px solid var(--line); margin: 24px 0; }
+.md blockquote { margin: 12px 0; padding: 8px 14px; background: var(--surface-2); border-radius: 6px; color: var(--muted); }
+.md blockquote p { margin: 4px 0; }
+.md code { font-family: var(--font-mono); font-size: .9em; background: var(--surface-2); padding: 1px 5px; border-radius: 4px; }
+.md pre { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--debit); border-radius: 6px; padding: 12px 14px; overflow-x: auto; margin: 12px 0; }
+.md pre code { background: none; padding: 0; font-size: .86rem; line-height: 1.7; white-space: pre; overflow-wrap: normal; }
+.tbl { overflow-x: auto; margin: 12px 0; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+.md table { border-collapse: collapse; width: 100%; font-size: .88rem; min-width: 420px; }
+.md th, .md td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; overflow-wrap: normal; word-break: keep-all; }
+.md th { background: var(--surface-2); font-weight: 700; white-space: nowrap; }
+.md tr:last-child td { border-bottom: 0; }
+.md strong { font-weight: 700; background: linear-gradient(transparent 62%, color-mix(in srgb, var(--accent) 22%, transparent) 62%); }
+
+/* practice */
+.qcard { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px 16px; }
+.qmeta { display: flex; justify-content: space-between; font-size: .82rem; color: var(--muted); margin-bottom: 10px; }
+.qtext { font-size: 1.1rem; font-weight: 500; line-height: 1.7; margin: 4px 0 16px; }
+.ledger { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--ink); border-radius: 8px; overflow: hidden; margin: 14px 0; background: var(--surface); }
+.ledger > div { padding: 10px 12px; min-width: 0; }
+.ledger .hd { font-weight: 800; font-size: .82rem; letter-spacing: .2em; text-align: center; padding: 6px; }
+.ledger .hd.d { background: var(--debit-bg); color: var(--debit); }
+.ledger .hd.c { background: var(--credit-bg); color: var(--credit); border-left: 1px solid var(--ink); }
+.ledger .col.c { border-left: 1px solid var(--ink); }
+.ledger .ent { display: flex; justify-content: space-between; gap: 8px; padding: 4px 0; font-weight: 700; }
+.ledger .ent span:last-child { font-variant-numeric: tabular-nums; font-weight: 500; white-space: nowrap; }
+.ledger .none { grid-column: 1 / -1; text-align: center; padding: 14px; color: var(--muted); }
+.note { background: var(--surface-2); border-radius: 8px; padding: 10px 12px; font-size: .92rem; margin: 10px 0; }
+.big2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.big2 .btn { min-height: 64px; font-size: 1.6rem; font-family: var(--font-display); }
+.opts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.opts .btn { min-height: 52px; }
+.opts .btn:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.verdict { font-weight: 800; padding: 10px 12px; border-radius: 8px; margin: 10px 0; }
+.verdict.ok { background: var(--good-bg); color: var(--good); }
+.verdict.ng { background: var(--bad-bg); color: var(--bad); }
+.bar { height: 8px; background: var(--surface-2); border-radius: 4px; overflow: hidden; }
+.bar > i { display: block; height: 100%; background: var(--good); }
+.score { font-family: var(--font-display); font-size: 2.6rem; font-weight: 800; line-height: 1.1; }
+
+/* cheat sheet */
+.rule { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; font-size: .93rem; }
+.rule th, .rule td { padding: 9px 10px; border-bottom: 1px solid var(--line); text-align: center; }
+.rule th { background: var(--surface-2); }
+.rule td:first-child { font-weight: 700; text-align: left; }
+.rule .d { color: var(--debit); font-weight: 800; }
+.rule .c { color: var(--credit); font-weight: 800; }
+details.acc { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; margin: 8px 0; }
+details.acc summary { padding: 12px 14px; font-weight: 700; cursor: pointer; min-height: 44px; }
+details.acc > div { padding: 0 14px 12px; }
+details.acc ul { margin: 4px 0; padding-left: 1.2em; }
+.gtag { display: inline-block; border-radius: 4px; padding: 0 8px; font-size: .8rem; font-weight: 700; margin-right: 6px; }
+.gtag.a, .gtag.h { background: var(--debit-bg); color: var(--debit); }
+.gtag.f, .gtag.j, .gtag.s { background: var(--credit-bg); color: var(--credit); }
+
+/* bottom nav */
+nav.tabs {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; background: var(--surface); border-top: 1px solid var(--line);
+  padding: 6px max(8px, env(safe-area-inset-right, 0px)) calc(6px + env(safe-area-inset-bottom, 0px)) max(8px, env(safe-area-inset-left, 0px));
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px;
+}
+nav.tabs a {
+  display: flex; flex-direction: column; align-items: center; gap: 2px; text-decoration: none; color: var(--muted);
+  font-size: .72rem; font-weight: 700; padding: 6px 2px; border-radius: 8px; min-height: 52px; justify-content: center;
+}
+nav.tabs a svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+nav.tabs a[aria-current="page"] { color: var(--accent); background: var(--surface-2); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .view { animation: in .18s ease-out; }
+  @keyframes in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+}
+@media (min-width: 560px) { body { font-size: 17px; } }
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <h1 class="brand"><small>日商簿記3級</small>最短合格ノート</h1>
+    <div class="seal" aria-hidden="true">70<br>点</div>
+  </header>
+  <main id="view" class="view" tabindex="-1"></main>
+</div>
+
+<nav class="tabs" aria-label="メニュー">
+  <a href="#learn" data-tab="learn"><svg viewBox="0 0 24 24"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v15H5.5A1.5 1.5 0 0 0 4 20.5zM20 5.5A1.5 1.5 0 0 0 18.5 4H13v15h5.500A1.5 1.5 0 0 1 20 20.500z"/></svg>学習</a>
+  <a href="#practice" data-tab="practice"><svg viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16zM14 6l3 3"/></svg>練習</a>
+  <a href="#sheet" data-tab="sheet"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>早見表</a>
+  <a href="#progress" data-tab="progress"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>進捗</a>
+</nav>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/4.3.0/marked.min.js"></script>
+<script>
+const LESSONS = __LESSONS__;
+const QUIZ = __QUIZ__;
+const GROUPS = ["資産", "負債", "純資産", "費用", "収益"];
+
+/* ---------- storage (per-viewer convenience; works without it) ---------- */
+const mem = {};
+function sget(k, d) { try { const v = localStorage.getItem(k); if (v) return JSON.parse(v); } catch (e) {} return k in mem ? mem[k] : d; }
+function sset(k, v) { mem[k] = v; try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+let S = sget("boki3", null) || { read: {}, stat: {} };
+const save = () => sset("boki3", S);
+
+/* ---------- helpers ---------- */
+const $ = (s, r = document) => r.querySelector(s);
+const view = $("#view");
+const yen = n => n.toLocaleString("ja-JP");
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const lessonName = l => LESSONS[l].tag === "入門編" ? "入門編" : LESSONS[l].tag;
+const key = (type, i) => type + i;
+function record(k, ok) { const s = S.stat[k] || { ok: 0, ng: 0 }; ok ? s.ok++ : s.ng++; s.last = ok ? "ok" : "ng"; S.stat[k] = s; save(); }
+function setView(html, tab) {
+  view.innerHTML = html;
+  document.querySelectorAll("nav.tabs a").forEach(a => { if (a.dataset.tab === tab) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+  window.scrollTo(0, 0);
+}
+
+/* ---------- learn ---------- */
+function viewLearn() {
+  const done = LESSONS.filter(l => S.read[l.id]).length;
+  const nextL = LESSONS.find(l => !S.read[l.id]);
+  let h = `<p class="muted small" style="margin:6px 0 0">全${LESSONS.length}単元のうち ${done} 単元を読みました。1周目は、わからなくても3〜4割の理解で先へ進みます。</p>`;
+  if (nextL) {
+    h += `<h2 class="sec">次はここ</h2><a class="row next" href="#lesson-${nextL.id}" style="text-decoration:none;color:inherit">
+      <span class="no">${esc(nextL.tag)}</span><span><span class="tt">${esc(nextL.title)}</span><br><span class="ss">${esc(nextL.sub)}</span></span><span class="chk" aria-hidden="true"></span></a>`;
+  }
+  h += `<h2 class="sec">単元一覧</h2><ul class="list">` + LESSONS.map(l => `
+    <li><a class="row" href="#lesson-${l.id}" style="text-decoration:none;color:inherit">
+      <span class="no">${esc(l.tag)}</span>
+      <span><span class="tt">${esc(l.title)}</span><br><span class="ss">${esc(l.sub)}</span></span>
+      <span class="chk ${S.read[l.id] ? "on" : ""}" aria-label="${S.read[l.id] ? "読了" : "未読"}">✓</span></a></li>`).join("") + `</ul>
+    <p class="muted small" style="margin-top:20px">講座の字幕を貼るたびに、この一覧は増えていきます。</p>`;
+  setView(h, "learn");
+}
+
+function viewLesson(id) {
+  const L = LESSONS[id];
+  if (!L) return location.hash = "#learn";
+  const html = marked.parse(L.md, { mangle: false, headerIds: false });
+  const box = document.createElement("div");
+  box.innerHTML = html;
+  box.querySelectorAll("table").forEach(t => { const w = document.createElement("div"); w.className = "tbl"; t.parentNode.insertBefore(w, t); w.appendChild(t); });
+  const hasQ = QUIZ.entries.some(e => e.l === id) || QUIZ.tf.some(e => e.l === id);
+  const read = !!S.read[id];
+  setView(`
+    <p style="margin:6px 0"><a href="#learn">← 単元一覧</a></p>
+    <article class="md">${box.innerHTML}</article>
+    <div class="btns">
+      <button class="btn ${read ? "ghost" : "primary"}" id="mark">${read ? "✓ 読了（タップで戻す）" : "読み終わった"}</button>
+      ${hasQ ? `<a class="btn accent" href="#practice-l${id}" style="text-decoration:none;display:inline-flex;align-items:center">この単元を練習する</a>` : ""}
+    </div>`, "learn");
+  $("#mark").onclick = () => { S.read[id] = !S.read[id]; save(); viewLesson(id); };
+}
+
+/* ---------- practice ---------- */
+let sess = null;
+function poolFor(mode, lesson) {
+  const f = x => lesson === "all" || x.l === lesson;
+  if (mode === "entry") return QUIZ.entries.map((x, i) => ({ ...x, k: key("e", i) })).filter(f);
+  if (mode === "tf") return QUIZ.tf.map((x, i) => ({ ...x, k: key("t", i) })).filter(f);
+  return QUIZ.groups.map((x, i) => ({ ...x, k: key("g", i) }));
+}
+function viewPractice(preLesson) {
+  sess = null;
+  const st = window._pm || { mode: "entry", lesson: preLesson ?? "all", weak: false };
+  if (preLesson !== undefined) st.lesson = preLesson;
+  window._pm = st;
+  const lessonsWithQ = [...new Set(QUIZ.entries.map(e => e.l).concat(QUIZ.tf.map(e => e.l)))].sort();
+  const modes = [["entry", "仕訳"], ["tf", "○×"], ["group", "科目のグループ"]];
+  const pool = poolFor(st.mode, st.lesson).filter(x => !st.weak || (S.stat[x.k] && S.stat[x.k].last === "ng"));
+  let h = `<h2 class="sec" style="margin-top:14px">種類</h2><div class="chips" role="group" aria-label="種類">` +
+    modes.map(([m, t]) => `<button class="chip" data-mode="${m}" aria-pressed="${st.mode === m}">${t}</button>`).join("") + `</div>`;
+  if (st.mode !== "group") {
+    h += `<h2 class="sec">範囲</h2><div class="chips" role="group" aria-label="範囲"><button class="chip" data-les="all" aria-pressed="${st.lesson === "all"}">すべて</button>` +
+      lessonsWithQ.map(l => `<button class="chip" data-les="${l}" aria-pressed="${st.lesson === l}">${esc(LESSONS[l].tag)}</button>`).join("") + `</div>
+      <h2 class="sec">出し方</h2><div class="chips" role="group" aria-label="出し方">
+      <button class="chip" data-weak="0" aria-pressed="${!st.weak}">ふつう</button><button class="chip" data-weak="1" aria-pressed="${st.weak}">まちがえた問題だけ</button></div>`;
+  }
+  const n = Math.min(pool.length, 10);
+  h += `<div class="card" style="margin-top:22px">
+      <div class="small muted">${st.mode === "entry" ? "取引を読んで、借方・貸方の仕訳を頭に浮かべてから答えを見ます。" : st.mode === "tf" ? "正しいか、まちがっているかを選びます。" : "科目名を見て、5つのグループのどれかを選びます。"}</div>
+      <div style="margin-top:6px"><b>${pool.length}</b> 問から、<b>${n}</b> 問出題します。</div>
+      <div class="btns"><button class="btn accent" id="go" ${n ? "" : "disabled"}>はじめる</button></div>
+      ${n ? "" : `<div class="small muted">${st.weak ? "まちがえた問題はまだありません。" : "この範囲に問題がありません。"}</div>`}
+    </div>`;
+  setView(h, "practice");
+  view.querySelectorAll("[data-mode]").forEach(b => b.onclick = () => { st.mode = b.dataset.mode; viewPractice(); });
+  view.querySelectorAll("[data-les]").forEach(b => b.onclick = () => { st.lesson = b.dataset.les === "all" ? "all" : +b.dataset.les; viewPractice(); });
+  view.querySelectorAll("[data-weak]").forEach(b => b.onclick = () => { st.weak = b.dataset.weak === "1"; viewPractice(); });
+  const go = $("#go"); if (go) go.onclick = () => { sess = { mode: st.mode, items: shuffle(pool).slice(0, 10), i: 0, ok: 0 }; showQ(); };
+}
+
+function ledgerHTML(e) {
+  const col = (arr, cls) => `<div class="col ${cls}">` + arr.map(([a, m]) => `<div class="ent"><span>${esc(a)}</span><span>${yen(m)}</span></div>`).join("") + `</div>`;
+  return `<div class="ledger"><div class="hd d">借 方</div><div class="hd c">貸 方</div>${col(e.d, "d")}${col(e.c, "c")}</div>`;
+}
+function showQ() {
+  const s = sess, it = s.items[s.i];
+  const head = `<p style="margin:6px 0"><a href="#practice">← やめる</a></p>
+    <div class="bar" aria-hidden="true"><i style="width:${(s.i / s.items.length) * 100}%"></i></div>
+    <div class="qmeta" style="margin-top:8px"><span>${s.i + 1} / ${s.items.length}</span><span>${s.mode === "group" ? "科目のグループ" : esc(lessonName(it.l))}</span></div>`;
+  if (s.mode === "entry") {
+    setView(head + `<div class="qcard"><div class="qtext">${esc(it.q)}</div><div id="ans"><div class="btns"><button class="btn primary" id="show">答えを見る</button></div></div></div>`, "practice");
+    $("#show").onclick = () => {
+      $("#ans").innerHTML = ledgerHTML(it) + (it.n ? `<div class="note">${esc(it.n)}</div>` : "") +
+        `<p class="small muted" style="margin:8px 0 4px">自分の答えは合っていましたか？</p><div class="big2"><button class="btn" id="yes" style="color:var(--good);border-color:var(--good)">○</button><button class="btn" id="no" style="color:var(--bad);border-color:var(--bad)">×</button></div>`;
+      $("#yes").onclick = () => done(it, true); $("#no").onclick = () => done(it, false);
+    };
+  } else if (s.mode === "tf") {
+    setView(head + `<div class="qcard"><div class="qtext">${esc(it.q)}</div><div class="big2" id="ans"><button class="btn" id="t">○</button><button class="btn" id="f">×</button></div><div id="fb"></div></div>`, "practice");
+    const pick = v => {
+      const ok = v === it.a;
+      $("#t").disabled = $("#f").disabled = true;
+      $("#fb").innerHTML = `<div class="verdict ${ok ? "ok" : "ng"}">${ok ? "正解" : "不正解"}　答えは ${it.a ? "○" : "×"}</div>${it.n ? `<div class="note">${esc(it.n)}</div>` : ""}<div class="btns"><button class="btn primary" id="nx">${s.i + 1 < s.items.length ? "次へ" : "結果を見る"}</button></div>`;
+      record(it.k, ok); if (ok) s.ok++;
+      $("#nx").onclick = next;
+    };
+    $("#t").onclick = () => pick(true); $("#f").onclick = () => pick(false);
+  } else {
+    setView(head + `<div class="qcard"><div style="text-align:center;margin-bottom:6px" class="muted small">この科目は、どのグループ？</div><div class="qtext" style="text-align:center;font-family:var(--font-display);font-size:1.7rem;font-weight:800">${esc(it.a)}</div><div class="opts" id="ans">${GROUPS.map(g => `<button class="btn" data-g="${g}">${g}</button>`).join("")}</div><div id="fb"></div></div>`, "practice");
+    view.querySelectorAll("[data-g]").forEach(b => b.onclick = () => {
+      const ok = b.dataset.g === it.g;
+      view.querySelectorAll("[data-g]").forEach(x => { x.disabled = true; if (x.dataset.g === it.g) x.style.borderColor = "var(--good)"; });
+      if (!ok) b.style.borderColor = "var(--bad)";
+      const hint = { "資産": "増えたら借方。持っていてプラスになるもの。", "負債": "増えたら貸方。あとで払う義務、借金。", "純資産": "増えたら貸方。会社の自分のお金。", "費用": "発生したら借方。経費。", "収益": "発生したら貸方。収入。" }[it.g];
+      $("#fb").innerHTML = `<div class="verdict ${ok ? "ok" : "ng"}">${ok ? "正解" : "不正解"}　${esc(it.a)} は ${it.g}</div><div class="note">${hint}</div><div class="btns"><button class="btn primary" id="nx">${s.i + 1 < s.items.length ? "次へ" : "結果を見る"}</button></div>`;
+      record(it.k, ok); if (ok) s.ok++;
+      $("#nx").onclick = next;
+    });
+  }
+}
+function done(it, ok) { record(it.k, ok); if (ok) sess.ok++; next(); }
+function next() { sess.i++; if (sess.i < sess.items.length) showQ(); else showResult(); }
+function showResult() {
+  const s = sess, pct = Math.round((s.ok / s.items.length) * 100);
+  const msg = pct >= 90 ? "かなり仕上がっています。" : pct >= 70 ? "合格ライン。まちがえた問題だけ見直しましょう。" : "もう一度、該当の単元を読んでから解き直しましょう。";
+  setView(`<div class="card" style="margin-top:14px;text-align:center">
+    <div class="muted small">結果</div><div class="score">${s.ok} <span style="font-size:1.2rem">/ ${s.items.length}</span></div>
+    <div style="margin:6px 0 4px;font-weight:700">${pct}%</div><div class="muted">${msg}</div>
+    <div class="btns" style="justify-content:center"><button class="btn accent" id="again">もう一度</button><a class="btn ghost" href="#practice" style="text-decoration:none;display:inline-flex;align-items:center">設定にもどる</a></div></div>`, "practice");
+  $("#again").onclick = () => viewPractice();
+}
+
+/* ---------- cheat sheet ---------- */
+function viewSheet() {
+  const ex = {
+    "資産": "現金・預金・売掛金・貸付金・建物・土地・備品・受取手形・前払金・立替金",
+    "負債": "買掛金・未払金・借入金・支払手形・前受金",
+    "純資産": "資本金（のちに学ぶ）",
+    "費用": "仕入・水道光熱費・通信費・旅費交通費・支払手数料・発送費",
+    "収益": "売上・受取利息・受取配当金",
+  };
+  const rows = [["資産", "d", "c"], ["費用", "d", "c"], ["負債", "c", "d"], ["純資産", "c", "d"], ["収益", "c", "d"]];
+  const lab = x => x === "d" ? "借方" : "貸方";
+  setView(`
+    <h2 class="sec" style="margin-top:14px">借方・貸方のルール</h2>
+    <table class="rule"><thead><tr><th>グループ</th><th>増えたら</th><th>減ったら</th></tr></thead><tbody>
+    ${rows.map(([g, a, b]) => `<tr><td>${g}</td><td class="${a}">${lab(a)}</td><td class="${b}">${lab(b)}</td></tr>`).join("")}</tbody></table>
+    <p class="small muted" style="margin-top:6px">借方は左、貸方は右。左右の合計は必ず一致します。費用・収益は「増える」を「発生」と読みます。</p>
+    <h2 class="sec">グループの例</h2>
+    <div class="card" style="display:flex;flex-direction:column;gap:10px">${GROUPS.map((g, i) => `<div><span class="gtag ${["a", "f", "j", "h", "s"][i]}">${g}</span><span class="small">${esc(ex[g])}</span></div>`).join("")}</div>
+    <h2 class="sec">つまずきやすいポイント</h2>
+    <details class="acc"><summary>商品かどうか</summary><div><ul>
+      <li>商品：<b>買掛金・売掛金</b></li><li>商品以外（建物・備品・土地）：<b>未払金・未収入金</b></li></ul></div></details>
+    <details class="acc"><summary>三分法（商品の売買）</summary><div><ul>
+      <li>買ったら「仕入」（費用）／売ったら「売上」（収益）</li><li>売った値段で書く。儲けは決算で計算する</li><li>返品は反対仕訳</li></ul></div></details>
+    <details class="acc"><summary>現金の範囲と現金過不足</summary><div><ul>
+      <li>他人振出の小切手・配当金領収書・郵便為替証書は<b>現金</b></li>
+      <li>現金過不足：①ズレ発見→帳簿を実際に合わせる（相手は現金過不足）②原因判明→本来の科目へ（相手は現金過不足）</li>
+      <li>小口現金：渡す（借）小口現金／報告（借）費用（貸）小口現金／補給（借）小口現金（貸）現金</li></ul></div></details>
+    <details class="acc"><summary>小切手</summary><div><ul>
+      <li>振り出した：貸方「当座預金」。銀行で現金化されたときは仕訳なし</li>
+      <li>他人振出を受け取った：借方「現金」</li><li>自己振出が戻ってきた：借方「当座預金」</li></ul></div></details>
+    <details class="acc"><summary>手形・電子記録債権</summary><div><ul>
+      <li>振り出した：貸方「支払手形」／受け取った：借方「受取手形」</li><li>取立依頼は仕訳なし。満期に当座預金が動く</li>
+      <li>売掛金→電子記録債権、買掛金→電子記録債務</li></ul></div></details>
+    <details class="acc"><summary>送料（諸掛）</summary><div><ul>
+      <li>買主負担を買主が払った：<b>仕入に含める</b></li><li>売主負担を売主が払った：<b>発送費</b>（別仕訳）</li>
+      <li>売主負担を買主が立替：<b>立替金</b></li></ul></div></details>
+    <details class="acc"><summary>試験の配点と作戦</summary><div><ul>
+      <li>第1問 仕訳 <b>45点</b>：満点を狙う</li><li>第2問 帳簿など <b>20点</b>：最低限</li><li>第3問 決算 <b>35点</b>：9割以上</li>
+      <li>合格は70点。第1問＋第3問で70点を取るのが先</li></ul></div></details>`, "sheet");
+}
+
+/* ---------- progress ---------- */
+function viewProgress() {
+  const st = k => S.stat[k] || { ok: 0, ng: 0 };
+  const per = LESSONS.map(L => {
+    const ks = QUIZ.entries.map((x, i) => [x.l, key("e", i)]).concat(QUIZ.tf.map((x, i) => [x.l, key("t", i)])).filter(p => p[0] === L.id).map(p => p[1]);
+    const tried = ks.filter(k => st(k).ok + st(k).ng > 0).length;
+    const good = ks.filter(k => st(k).last === "ok").length;
+    return { L, total: ks.length, tried, good };
+  });
+  const weak = Object.keys(S.stat).filter(k => S.stat[k].last === "ng" && /^[et]/.test(k)).length;
+  const gk = QUIZ.groups.map((x, i) => key("g", i));
+  const gGood = gk.filter(k => st(k).last === "ok").length;
+  const allTotal = per.reduce((a, p) => a + p.total, 0), allGood = per.reduce((a, p) => a + p.good, 0);
+  setView(`
+    <h2 class="sec" style="margin-top:14px">全体</h2>
+    <div class="card"><div class="small muted">仕訳・○×で、直近の答えが正解の問題</div>
+      <div class="score" style="margin:4px 0">${allGood}<span style="font-size:1.1rem"> / ${allTotal}</span></div>
+      <div class="bar"><i style="width:${allTotal ? (allGood / allTotal) * 100 : 0}%"></i></div>
+      <div class="small muted" style="margin-top:10px">まちがえたまま：${weak} 問　／　科目のグループ：${gGood} / ${gk.length} 科目</div></div>
+    <h2 class="sec">単元ごと</h2>
+    <ul class="list">${per.map(p => `<li class="card" style="padding:12px 14px">
+      <div style="display:flex;justify-content:space-between;gap:8px;font-weight:700"><span>${esc(p.L.tag)}　${esc(p.L.title)}</span><span>${S.read[p.L.id] ? "読了" : "未読"}</span></div>
+      <div class="small muted" style="margin:4px 0 6px">${p.total ? `問題 ${p.total} 問：解いた ${p.tried}／正解 ${p.good}` : "問題なし"}</div>
+      <div class="bar"><i style="width:${p.total ? (p.good / p.total) * 100 : 0}%"></i></div></li>`).join("")}</ul>
+    <div class="btns" style="margin-top:22px"><button class="btn ghost" id="reset">記録を消す</button></div>`, "progress");
+  $("#reset").onclick = function () {
+    if (this.dataset.sure) { S = { read: {}, stat: {} }; save(); viewProgress(); return; }
+    this.dataset.sure = "1"; this.textContent = "本当に消す（もう一度タップ）"; this.style.color = "var(--bad)";
+  };
+}
+
+/* ---------- router ---------- */
+function route() {
+  const h = (location.hash || "#learn").slice(1);
+  let m;
+  if (h === "learn") viewLearn();
+  else if ((m = h.match(/^lesson-(\d+)$/))) viewLesson(+m[1]);
+  else if ((m = h.match(/^practice-l(\d+)$/))) { window._pm = { mode: "entry", lesson: +m[1], weak: false }; viewPractice(+m[1]); }
+  else if (h === "practice") viewPractice();
+  else if (h === "sheet") viewSheet();
+  else if (h === "progress") viewProgress();
+  else viewLearn();
+}
+addEventListener("hashchange", route);
+if (typeof marked === "undefined") { view.innerHTML = '<div class="card">ライブラリを読み込めませんでした。ページを開き直してください。</div>'; } else route();
+</script>
